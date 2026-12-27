@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    about: Please use the NeoVala community spaces for questions and general discussion.
+    url: https://neovala.dev/#community
+  - name: Documentation problem
+    about: Problems with the guides and tutorials are tracked in the docs repository.
+    url: https://github.com/neovala/neovala-docs/issues/new/choose
+  - name: Website problem
+    about: Problems with the NeoVala website are tracked in the website repository.
+    url: https://github.com/neovala/neovala-www/issues/new/choose

@@ -20,6 +20,7 @@ build-aux/missing
 build-aux/test-driver
 build-aux/ylwrap
 config.*
+!.github/ISSUE_TEMPLATE/config.yml
 aclocal.m4
 autom4te.cache
 ChangeLog
