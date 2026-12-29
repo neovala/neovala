@@ -20,10 +20,10 @@ This can then be converted to a Vala API as follows:
 .B vapigen --pkg cairo --vapidir . --library pango packages/pango/pango.gi
 
 [BUGS]
-https://gitlab.gnome.org/GNOME/vala/issues
+https://github.com/neovala/neovala/issues
 
 [HOMEPAGE or CONTACT]
-https://vala.dev
+https://neovala.dev
 
 [SEE ALSO]
 vapigen (1)

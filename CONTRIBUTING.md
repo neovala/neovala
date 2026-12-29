@@ -1,1 +1,1 @@
-Please read our [Documentation for Contributors to Vala](https://docs.vala.dev/contributor-guide/)
+Please read our [Documentation for Contributors to Vala](https://docs.neovala.dev/guides/contributor-guide)

@@ -46,10 +46,10 @@ break ABI of existing projects.
 .RE
 
 [BUGS]
-https://gitlab.gnome.org/GNOME/vala/issues
+https://github.com/neovala/neovala/issues
 
 [HOMEPAGE or CONTACT]
-https://vala.dev
+https://neovala.dev
 
 [FEATURES]
 Interfaces, properties, signals, foreach, lambda expressions, type

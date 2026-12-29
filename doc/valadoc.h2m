@@ -10,10 +10,10 @@ Valadoc is a documentation generator for generating API documentation
 from Vala source code based on libvala.
 
 [BUGS]
-https://gitlab.gnome.org/GNOME/vala/issues
+https://github.com/neovala/neovala/issues
 
 [HOMEPAGE or CONTACT]
-https://docs.vala.dev
+https://docs.neovala.dev
 
 [AUTHORS]
 Florian Brosch
