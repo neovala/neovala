@@ -37,7 +37,7 @@ binding.</description>
   <bug-database rdf:resource="https://github.com/neovala/neovala/issues" />
   <repository>
     <GitRepository>
-      <location rdf:resource="https://github.com" />
+      <location rdf:resource="https://github.com/neovala/neovala.git" />
       <browse rdf:resource="https://github.com/neovala/neovala" />
     </GitRepository>
   </repository>
