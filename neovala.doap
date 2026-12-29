@@ -30,10 +30,10 @@ libraries from applications written in e.g. C# as the NeoVala parser is written 
 a library, so that all compile-time information is available when generating a
 binding.</description>
 
-  <homepage rdf:resource="https://vala.dev" />
+  <homepage rdf:resource="https://neovala.dev" />
   <license rdf:resource="https://spdx.org/licenses/LGPL-2.1-or-later.html" />
-  <developer-forum rdf:resource="https://discourse.gnome.org/tag/vala" />
-  <download-page rdf:resource="https://download.gnome.org/sources/vala/" />
+  <developer-forum rdf:resource="https://github.com/neovala/neovala/discussions" />
+  <download-page rdf:resource="https://github.com/neovala/neovala/releases" />
   <bug-database rdf:resource="https://github.com/neovala/neovala/issues" />
   <repository>
     <GitRepository>
@@ -54,4 +54,3 @@ binding.</description>
     </foaf:Person>
   </maintainer>
 </Project>
-
