@@ -1,0 +1,120 @@
+name: Doc checks
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/doc-checks.yml'
+      - 'doc/**'
+      - 'gee/**'
+      - 'vala/**'
+      - 'ccode/**'
+      - 'codegen/**'
+      - 'gobject-introspection/**'
+      - 'vapigen/**'
+      - 'compiler/**'
+      - 'libvaladoc/**'
+      - 'valadoc/**'
+      - 'vapi/**'
+      - '!**/.gitignore'
+  workflow_dispatch:
+    
+jobs:
+
+  check:
+    name: Run checks
+
+    runs-on: ubuntu-latest
+
+    env:
+      CFLAGS: "-O -w"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # commit hash v7.0.1 pin
+
+      - name: Fetch required dependencies
+        run: |
+          deps=(
+            autoconf
+            autoconf-archive
+            automake
+            valac
+            flex
+            bison
+            libglib2.0-dev
+            gobject-introspection
+            libgvc-dev
+            libgraphviz-dev
+            help2man
+            latexmk
+            python3-sphinx
+            python3-sphinxcontrib.devhelp
+            furo
+            texlive-latex-recommended
+            texlive-latex-extra
+            texlive-fonts-recommended
+          )
+
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq "${deps[@]}"
+
+      - name: Set up configuration
+        run: ./autogen.sh
+
+      - name: Set up gee
+        run: |
+          make -C gee --quiet
+          sudo make -C gee install --quiet
+
+      - name: Set up vala
+        run: |
+          make -C vala --quiet
+          sudo make -C vala install --quiet
+
+      - name: Set up ccode
+        run: |
+          make -C ccode --quiet
+          sudo make -C ccode install --quiet
+
+      - name: Set up codegen
+        run: |
+          make -C codegen --quiet
+          sudo make -C codegen install --quiet
+
+      - name: Set up gobject-introspection
+        run: |
+          make -C gobject-introspection --quiet
+          sudo make -C gobject-introspection install --quiet
+
+      - name: Set up vapigen
+        run: |
+          make -C vapigen --quiet
+          sudo make -C vapigen install --quiet
+
+      - name: Set up compiler
+        run: |
+          make -C compiler --quiet
+          sudo make -C compiler install --quiet
+
+      - name: Set up libvaladoc
+        run: |
+          make -C libvaladoc --quiet
+          sudo make -C libvaladoc install --quiet
+
+      - name: Set up valadoc
+        run: |
+          make -C valadoc --quiet
+          sudo make -C valadoc install --quiet
+
+      - name: Build and install valadoc and manpages
+        run: |
+          make -C doc --quiet
+          make -C doc manpages --quiet
+          make -C doc internal-api-docs --quiet
+          make -C doc/manual html --quiet
+          make -C doc/manual devhelp --quiet
+          make -C doc/manual pdf --quiet
+
+          sudo make -C doc install --quiet
+

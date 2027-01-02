@@ -1,0 +1,74 @@
+name: Vapigen checks
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/vapigen-checks.yml'
+      - 'vapigen/**'
+      - 'gee/**'
+      - 'vala/**'
+      - 'gobject-introspection/**'
+      - 'vapi/glib-2.0.vapi'
+      - 'vapi/gmodule-2.0.deps'
+      - 'vapi/gmodule-2.0.vapi'
+      - 'vapi/gobject-2.0.deps'
+      - 'vapi/gobject-2.0.vapi'
+      - '!**/.gitignore'
+  workflow_dispatch:
+    
+jobs:
+
+  check:
+    name: Run checks
+
+    runs-on: ubuntu-latest
+
+    env:
+      CFLAGS: "-O -w"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # commit hash v7.0.1 pin
+
+      - name: Fetch required dependencies
+        run: |
+          deps=(
+            autoconf
+            autoconf-archive
+            automake
+            valac
+            flex
+            bison
+            libglib2.0-dev
+            gobject-introspection
+            libgvc-dev
+            libgraphviz-dev
+          )
+
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq "${deps[@]}"
+
+      - name: Set up configuration
+        run: ./autogen.sh
+          
+      - name: Set up gee
+        run: |
+          make -C gee --quiet
+          sudo make -C gee install --quiet
+
+      - name: Set up vala
+        run: |
+          make -C vala --quiet
+          sudo make -C vala install --quiet
+
+      - name: Set up gobject-introspection
+        run: |
+          make -C gobject-introspection --quiet
+          sudo make -C gobject-introspection install --quiet
+
+      - name: Build and install
+        run: |
+          make -C vapigen --quiet
+          sudo make -C vapigen install --quiet
+
