@@ -496,6 +496,7 @@ TESTS = \
 	delegates/scope-async.vala \
 	delegates/variadic.vala \
 	delegates/wrapper.vala \
+	delegates/wrapper-destroy-notify.vala \
 	delegates/bug519949.test \
 	delegates/bug539166.vala \
 	delegates/bug595610.vala \

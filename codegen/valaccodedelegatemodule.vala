@@ -348,7 +348,7 @@ public class Vala.CCodeDelegateModule : CCodeArrayModule {
 					carg_map.set (get_param_pos (get_ccode_delegate_target_pos (param)), ctarget);
 					if (deleg_type.is_disposable ()) {
 						var ctarget_destroy_notify = new CCodeIdentifier (get_ccode_delegate_target_destroy_notify_name (d_param));
-						carg_map.set (get_param_pos (get_ccode_destroy_notify_pos (m)), ctarget_destroy_notify);
+						carg_map.set (get_param_pos (get_ccode_destroy_notify_pos (param)), ctarget_destroy_notify);
 					}
 				}
 			}
